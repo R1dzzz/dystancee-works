@@ -10,6 +10,7 @@ import Journey from "./Journey";
 import Navbar from "./Navbar";
 import Principles from "./Principles";
 import Projects from "./Projects";
+import SoundToggle from "./SoundToggle";
 import Team from "./Team";
 import WelcomeIntro from "./WelcomeIntro";
 
@@ -20,6 +21,7 @@ export default function Experience() {
     <>
       <div className="grain" aria-hidden="true" />
       <WelcomeIntro onReveal={onReveal} />
+      <SoundToggle />
       <Navbar ready={ready} />
       <main>
         <Hero ready={ready} />
