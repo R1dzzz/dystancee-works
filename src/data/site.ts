@@ -43,11 +43,11 @@ export const GREETINGS = [
 export const NAV = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
-  { id: "vision", label: "Vision" },
   { id: "direction", label: "Direction" },
-  { id: "projects", label: "Projects" },
+  { id: "principles", label: "Principles" },
   { id: "journey", label: "Journey" },
   { id: "team", label: "Team" },
+  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
 

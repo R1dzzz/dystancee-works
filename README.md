@@ -3,7 +3,9 @@
 Official website of **DYSTANCEE WORKS** — an independent game development studio (formerly Rogue Logic Creations / RLC, est. 2021).
 *A Vision Beyond Imagination. — Build by Passion, Powered by Games.*
 
-**Stack:** Next.js (App Router) · React · Tailwind CSS · Framer Motion · Lenis smooth scroll · self-hosted fonts (`@fontsource`).
+**Stack:** Next.js (App Router) · React · Tailwind CSS · shadcn/ui (Radix: Dialog, Tabs) · Framer Motion · Magic UI-style Marquee, BlurFade, BorderBeam · Geist font (self-hosted via `@fontsource`).
+
+UI primitives live in `src/components/ui` and follow shadcn conventions (`components.json` is included, so `npx shadcn@latest add <component>` works).
 
 ## Run
 
