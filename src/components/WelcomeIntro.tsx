@@ -39,16 +39,16 @@ export default function WelcomeIntro({ onReveal }: { onReveal: () => void }) {
   useEffect(() => {
     if (phase !== "greet") return;
     if (i >= GREETINGS.length - 1) {
-      const t = window.setTimeout(() => setPhase("brand"), 650);
+      const t = window.setTimeout(() => setPhase("brand"), 1000);
       return () => window.clearTimeout(t);
     }
-    const t = window.setTimeout(() => setI((n) => n + 1), i === 0 ? 1300 : 480);
+    const t = window.setTimeout(() => setI((n) => n + 1), i === 0 ? 2000 : 1250);
     return () => window.clearTimeout(t);
   }, [phase, i]);
 
   useEffect(() => {
     if (phase !== "brand") return;
-    const t = window.setTimeout(finish, 3200);
+    const t = window.setTimeout(finish, 4200);
     return () => window.clearTimeout(t);
   }, [phase, finish]);
 
@@ -73,8 +73,8 @@ export default function WelcomeIntro({ onReveal }: { onReveal: () => void }) {
                 <motion.div key={i} className="relative px-6 text-center"
                   initial={{ opacity: 0, y: 24, filter: "blur(16px)", scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
-                  exit={{ opacity: 0, y: -14, filter: "blur(10px)", scale: 1.03, transition: { duration: 0.16 } }}
-                  transition={{ duration: i === 0 ? 0.9 : 0.28, ease: [0.16, 1, 0.3, 1] }}>
+                  exit={{ opacity: 0, y: -14, filter: "blur(10px)", scale: 1.03, transition: { duration: 0.35 } }}
+                  transition={{ duration: i === 0 ? 1 : 0.65, ease: [0.16, 1, 0.3, 1] }}>
                   <p className="text-fade text-[clamp(2.4rem,9vw,6.5rem)] font-medium leading-tight tracking-tight">{g.text}</p>
                   <p className="mt-4 text-xs text-muted-foreground">{g.lang}</p>
                 </motion.div>
