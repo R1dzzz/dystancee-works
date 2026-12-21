@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { GREETINGS, SITE } from "@/data/site";
 import Logo from "./Logo";
 
-export const WELCOME_KEY = "dw_welcomed_v1";
+export const WELCOME_KEY = "dw_welcomed_session_v2";
 type Phase = "check" | "greet" | "brand" | "exit" | "gone";
 
-/** First-time visitors get a cinematic multilingual welcome. Returning visitors skip it. */
+/** Every new visit (new tab or browser session) gets the multilingual welcome; a refresh in the same tab skips it. Use /?welcome=1 to force it. */
 export default function WelcomeIntro({ onReveal }: { onReveal: () => void }) {
   const [phase, setPhase] = useState<Phase>("check");
   const [i, setI] = useState(0);
@@ -20,7 +20,7 @@ export default function WelcomeIntro({ onReveal }: { onReveal: () => void }) {
   }, [onReveal]);
 
   const finish = useCallback(() => {
-    try { localStorage.setItem(WELCOME_KEY, "1"); } catch {}
+    try { sessionStorage.setItem(WELCOME_KEY, "1"); } catch {}
     reveal();
     setPhase("exit");
     window.setTimeout(() => { document.body.style.overflow = ""; setPhase("gone"); }, 1500);
@@ -28,7 +28,7 @@ export default function WelcomeIntro({ onReveal }: { onReveal: () => void }) {
 
   useEffect(() => {
     let seen = false;
-    try { seen = localStorage.getItem(WELCOME_KEY) === "1"; } catch {}
+    try { seen = sessionStorage.getItem(WELCOME_KEY) === "1"; } catch {}
     const force = new URLSearchParams(window.location.search).has("welcome");
     if (seen && !force) { setPhase("gone"); reveal(); return; }
     document.body.style.overflow = "hidden";

@@ -27,4 +27,4 @@ All copy lives in `src/data/site.ts`:
 - `CONTACTS` — add official email / Instagram / YouTube links (empty `href` shows "To be announced").
 - `TEAM`, `PROJECTS`, `JOURNEY`, `GREETINGS` — team, project cards, timeline and welcome languages.
 
-The multilingual welcome intro plays once for first-time visitors (stored in `localStorage`). Open `/?welcome=1` to replay it.
+The multilingual welcome intro plays once per browser session (tracked in `sessionStorage`). Open `/?welcome=1` to replay it.
