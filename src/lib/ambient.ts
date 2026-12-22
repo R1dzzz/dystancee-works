@@ -22,6 +22,12 @@ export class Ambient {
   private suspendTimer: number | undefined;
   private next = 0;
   private bar = 0;
+  private playing = false;
+
+  /** False while the browser is still blocking autoplay. */
+  get running() {
+    return this.ctx.state === "running";
+  }
 
   constructor() {
     this.ctx = new AudioContext();
@@ -72,8 +78,10 @@ export class Ambient {
   };
 
   async play() {
+    this.playing = true;
     window.clearTimeout(this.suspendTimer);
-    await this.ctx.resume();
+    await this.ctx.resume(); // stays pending until the browser allows audio
+    if (!this.playing) return;
     if (this.timer === undefined) {
       this.next = Math.max(this.next, this.ctx.currentTime + 0.05);
       this.schedule();
@@ -83,6 +91,7 @@ export class Ambient {
   }
 
   pause() {
+    this.playing = false;
     this.fade(0, 0.6);
     this.suspendTimer = window.setTimeout(() => void this.ctx.suspend(), 700);
   }
