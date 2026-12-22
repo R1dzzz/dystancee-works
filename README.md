@@ -31,4 +31,4 @@ The multilingual welcome intro plays once per browser session (tracked in `sessi
 
 ## Backsound
 
-Upload your track as `public/backsound.mp3` (exact name). Only use music you made or are licensed to publish. Without the file, the built-in ambient score plays.
+The site loops `public/backsound.mp3` (exact name) when the visitor turns sound on. Only use music you made or are licensed to publish.
