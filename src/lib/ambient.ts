@@ -1,7 +1,11 @@
 /**
- * Original cinematic ambient score, synthesized in the browser with the Web Audio API.
- * No audio files: slow string-like pads, a low drone and sparse bells.
+ * Backsound player.
+ * Upload your own track to `public/backsound.mp3` and it is played on a loop.
+ * Without that file, an original ambient score is synthesized with the Web Audio API.
  */
+
+const FILE = "/backsound.mp3";
+const FILE_VOLUME = 0.5;
 
 // Chord loop (Hz): Em(add9) - Cmaj7 - Am7 - Bsus4
 const CHORDS = [
@@ -14,7 +18,7 @@ const BELLS = [659.25, 739.99, 987.77, 783.99, 880.0];
 const BAR = 8; // seconds per chord
 const VOLUME = 0.5;
 
-export class Ambient {
+class Synth {
   private ctx: AudioContext;
   private master: GainNode;
   private echo: DelayNode;
@@ -109,4 +113,53 @@ export class Ambient {
     g.setValueAtTime(g.value, now);
     g.linearRampToValueAtTime(to, now + seconds);
   }
+}
+
+export class Ambient {
+  private audio: HTMLAudioElement | null;
+  private synth: Synth | null = null;
+  private playing = false;
+
+  constructor() {
+    this.audio = new Audio(FILE);
+    this.audio.loop = true;
+    this.audio.volume = FILE_VOLUME;
+    this.audio.addEventListener("error", this.useSynth, { once: true });
+  }
+
+  /** False while the browser is still blocking autoplay. */
+  get running() {
+    if (this.audio) return !this.audio.paused;
+    return this.synth?.running ?? false;
+  }
+
+  async play() {
+    this.playing = true;
+    if (!this.audio) return this.synth?.play();
+    try {
+      await this.audio.play();
+    } catch {
+      // Autoplay blocked: the next tap calls play() again. A missing file is handled by "error".
+    }
+  }
+
+  pause() {
+    this.playing = false;
+    this.audio?.pause();
+    this.synth?.pause();
+  }
+
+  destroy() {
+    this.playing = false;
+    this.audio?.removeEventListener("error", this.useSynth);
+    this.audio?.pause();
+    this.audio = null;
+    this.synth?.destroy();
+  }
+
+  private useSynth = () => {
+    this.audio = null;
+    this.synth = new Synth();
+    if (this.playing) void this.synth.play();
+  };
 }

@@ -28,3 +28,7 @@ All copy lives in `src/data/site.ts`:
 - `TEAM`, `PROJECTS`, `JOURNEY`, `GREETINGS` — team, project cards, timeline and welcome languages.
 
 The multilingual welcome intro plays once per browser session (tracked in `sessionStorage`). Open `/?welcome=1` to replay it.
+
+## Backsound
+
+Upload your track as `public/backsound.mp3` (exact name). Only use music you made or are licensed to publish. Without the file, the built-in ambient score plays.
