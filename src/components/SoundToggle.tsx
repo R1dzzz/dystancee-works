@@ -2,9 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Ambient } from "@/lib/ambient";
 
-const MUTE_KEY = "dw_sound_muted";
-
-/** Music is on by default. If the browser blocks autoplay, it starts on the first tap, click or key press. */
+/** Music is off until the visitor turns it on. */
 export default function SoundToggle() {
   const [on, setOn] = useState(false);
   const player = useRef<Ambient | null>(null);
@@ -21,20 +19,6 @@ export default function SoundToggle() {
   }, []);
 
   useEffect(() => {
-    let muted = false;
-    try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch {}
-    const events = ["pointerup", "touchend", "keydown"] as const;
-    const stop = () => events.forEach((e) => window.removeEventListener(e, start));
-    function start(e: Event) {
-      if (button.current?.contains(e.target as Node)) return;
-      stop();
-      if (wanted.current) void player.current?.play();
-    }
-    if (!muted) {
-      set(true); // plays right away where autoplay is allowed
-      events.forEach((e) => window.addEventListener(e, start));
-    }
-
     const visibility = () => {
       if (!wanted.current) return;
       if (document.hidden) player.current?.pause();
@@ -42,22 +26,14 @@ export default function SoundToggle() {
     };
     document.addEventListener("visibilitychange", visibility);
     return () => {
-      stop();
       document.removeEventListener("visibilitychange", visibility);
       player.current?.destroy();
       player.current = null;
     };
-  }, [set]);
+  }, []);
 
   const toggle = () => {
-    // Shown as on but still blocked by the browser: this tap should start it, not mute it.
-    if (on && player.current && !player.current.running) {
-      void player.current.play();
-      return;
-    }
-    const value = !on;
-    try { localStorage.setItem(MUTE_KEY, value ? "0" : "1"); } catch {}
-    set(value);
+    set(!on);
   };
 
   return (
