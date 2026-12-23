@@ -25,7 +25,7 @@ All copy lives in `src/data/site.ts`:
 
 - `LAUNCH_DATE` — set an ISO date to turn **COMING SOON** into a real countdown (left `null` = "date to be announced").
 - `CONTACTS` — add official email / Instagram / YouTube links (empty `href` shows "To be announced").
-- `TEAM`, `PROJECTS`, `JOURNEY`, `GREETINGS` — team, project cards, timeline and welcome languages.
+- `TEAM` (name, role, year), `PROJECTS`, `JOURNEY`, `GREETINGS` — team, project cards, timeline and welcome languages.
 
 The multilingual welcome intro plays once per browser session (tracked in `sessionStorage`). Open `/?welcome=1` to replay it.
 

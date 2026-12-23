@@ -165,20 +165,33 @@ export const JOURNEY = [
   },
 ];
 
-export const TEAM = {
-  founder: {
+export const TEAM = [
+  {
     name: "Farid Alfiyansah",
     role: "Founder",
+    since: "Since 2021",
     initials: "FA",
-    note: "The origin of Rogue Logic Creations and the architect behind the DYSTANCEE vision.",
+    note: "Started Rogue Logic Creations and shapes the DYSTANCEE vision.",
   },
-  cofounders: [
-    { name: "Halim", role: "Co-Founder", initials: "H", note: "Standing beside the vision from the very first chapter." },
-    {
-      name: "Fauzan Yusuf Pratama",
-      role: "Co-Founder II",
-      initials: "FY",
-      note: "A founding pillar carrying the studio's ambition forward.",
-    },
-  ],
-};
+  {
+    name: "Halim",
+    role: "Founder",
+    since: "Since 2021",
+    initials: "H",
+    note: "Built the studio from the very first chapter, back when it was RLC.",
+  },
+  {
+    name: "Fauzan Yusuf Pratama",
+    role: "Founder",
+    since: "Since 2021",
+    initials: "FY",
+    note: "One of the first members of RLC, carrying its ambition forward.",
+  },
+  {
+    name: "Eka Ardiansyah",
+    role: "Core Team",
+    since: "Joined 2026",
+    initials: "EA",
+    note: "Joined in 2026 to help build the studio's next chapter.",
+  },
+];
