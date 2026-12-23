@@ -1,4 +1,4 @@
-import { NAV, SITE } from "@/data/site";
+import { LINKS, SITE } from "@/data/site";
 import Logo from "./Logo";
 
 export default function Footer() {
@@ -14,8 +14,7 @@ export default function Footer() {
             </div>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label="Footer">
-            {NAV.map((n) => <a key={n.id} href={`/#${n.id}`} className="text-[13px] text-muted-foreground transition-colors hover:text-foreground">{n.label}</a>)}
-            <a href="/news" className="text-[13px] text-muted-foreground transition-colors hover:text-foreground">News</a>
+            {LINKS.map((n) => <a key={n.id} href={n.href} className="text-[13px] text-muted-foreground transition-colors hover:text-foreground">{n.label}</a>)}
           </nav>
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.07] pt-8 text-xs text-muted-foreground sm:flex-row">

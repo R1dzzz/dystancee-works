@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <SectionHead badge="Contact" title="Have an idea? Let's build it." text="We welcome conversations with developers, artists, collaborators, and partners who share our ambition for original games." />
-      <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {CONTACTS.map((c, i) => {
           const Icon = ICONS[i];
           const body = (
@@ -22,7 +22,7 @@ export default function Contact() {
           const cls = "surface block h-full p-6 transition-colors duration-500";
           return (
             <BlurFade key={c.label} delay={i * 0.07}>
-              {c.href ? <a href={c.href} target="_blank" rel="noopener noreferrer" className={`${cls} hover:border-white/25`}>{body}</a> : <div className={`${cls} opacity-60`}>{body}</div>}
+              {c.href ? <a href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`${cls} hover:border-white/25`}>{body}</a> : <div className={`${cls} opacity-60`}>{body}</div>}
             </BlurFade>
           );
         })}

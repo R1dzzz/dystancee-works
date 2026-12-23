@@ -19,7 +19,7 @@ export const LAUNCH_DATE: string | null = null;
 
 /** Contact channels. Leave `href` empty until a channel is official. */
 export const CONTACTS = [
-  { label: "Official Email", value: "To be announced", href: "" },
+  { label: "Official Email", value: "hello.dystancee@gmail.com", href: "mailto:hello.dystancee@gmail.com" },
   { label: "Instagram", value: "To be announced", href: "" },
   { label: "YouTube", value: "To be announced", href: "" },
   { label: "GitHub", value: "github.com/R1dzzz", href: "https://github.com/R1dzzz" },
@@ -49,6 +49,25 @@ export const NAV = [
   { id: "team", label: "Team" },
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
+];
+
+// Header and footer order: home sections, then separate pages, then contact.
+export const LINKS = [
+  ...NAV.slice(0, -1).map((n) => ({ ...n, href: `/#${n.id}` })),
+  { id: "news", label: "News", href: "/news" },
+  { id: "tools", label: "Tools", href: "/tools" },
+  { id: "contact", label: "Contact", href: "/#contact" },
+];
+
+export const TOOLS = [
+  {
+    name: "PingTest by RLC",
+    text: "An internet speed and quality test that runs in your browser: download, upload, latency, jitter and estimated bufferbloat, measured against Cloudflare's network. Also available as an Android app.",
+    tags: ["Web", "Android", "ID / EN"],
+    image: "/tools/pingtest.webp",
+    href: "https://pingtest-rlc.vercel.app",
+    action: "Open PingTest",
+  },
 ];
 
 export const PERSONALITY = [
