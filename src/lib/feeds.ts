@@ -2,9 +2,10 @@
 export const FEEDS = [
   { source: "Godot Engine", url: "https://godotengine.org/rss.xml" },
   { source: "Defold", url: "https://defold.com/feed.xml" },
-  { source: "Bevy", url: "https://bevy.org/atom.xml" },
+  { source: "Bevy", url: "https://bevy.org/atom.xml", only: "/news/" },
 ];
 
+// `only` keeps links containing that path, for feeds that also list non-news pages.
 export const REFRESH_SECONDS = 3600;
 const PER_SOURCE = 5;
 
@@ -24,7 +25,7 @@ function decode(s: string) {
 }
 
 /** Minimal RSS 2.0 / Atom reader. */
-export function parseFeed(xml: string, source: string): Headline[] {
+export function parseFeed(xml: string, source: string, only = ""): Headline[] {
   const blocks = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/g) ?? [];
   return blocks
     .flatMap((block) => {
@@ -37,7 +38,7 @@ export function parseFeed(xml: string, source: string): Headline[] {
       const title = decode(tag("title") ?? "");
       const url = decode(tag("link") || atomLink || "");
       const time = Date.parse(decode(tag("pubDate") ?? tag("published") ?? tag("updated") ?? ""));
-      if (!title || !/^https:\/\//.test(url) || Number.isNaN(time)) return [];
+      if (!title || !/^https:\/\//.test(url) || !url.includes(only) || Number.isNaN(time)) return [];
       return [{ source, title, url, date: new Date(time).toISOString() }];
     })
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -46,11 +47,11 @@ export function parseFeed(xml: string, source: string): Headline[] {
 
 export async function getHeadlines(): Promise<Headline[]> {
   const results = await Promise.all(
-    FEEDS.map(async ({ source, url }) => {
+    FEEDS.map(async ({ source, url, only }) => {
       try {
         const res = await fetch(url, { next: { revalidate: REFRESH_SECONDS }, signal: AbortSignal.timeout(8000) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return parseFeed(await res.text(), source);
+        return parseFeed(await res.text(), source, only);
       } catch (err) {
         console.warn(`Feed failed: ${source}`, err);
         return [];
