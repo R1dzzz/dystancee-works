@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/geist";
 import "./globals.css";
+import SoundToggle from "@/components/SoundToggle";
 
 export const metadata: Metadata = {
   title: "DYSTANCEE WORKS — A Vision Beyond Imagination",
@@ -17,12 +18,13 @@ export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" data-scroll-behavior="smooth">
       <body>
         <noscript>
           <style>{`#intro-curtain{display:none!important}`}</style>
         </noscript>
         {children}
+        <SoundToggle />
       </body>
     </html>
   );

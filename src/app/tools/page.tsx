@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ToolsPage() {
   return (
-    <>
+    <div>
       <div className="grain" aria-hidden="true" />
       <Navbar ready />
       <main className="relative z-10 mx-auto min-h-screen max-w-3xl px-6 pb-28 pt-36">
@@ -40,6 +40,6 @@ export default function ToolsPage() {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
