@@ -32,3 +32,25 @@ The multilingual welcome intro plays once per browser session (tracked in `sessi
 ## Backsound
 
 The site loops `public/backsound.mp3` (exact name) when the visitor turns sound on. Only use music you made or are licensed to publish.
+
+## News
+
+**Studio posts** (`/news`, and the latest three on the home page): add a Markdown file in `content/news/`.
+It can be created from a phone with GitHub's "Add file" button. The file name becomes the post's anchor.
+
+```
+---
+title: Post title
+date: 2026-12-23
+category: Devlog
+draft: false
+---
+
+First paragraph.
+
+Second paragraph.
+```
+
+Suggested categories: `Announcement`, `Devlog`, `Game Update`. Posts with `draft: true` stay hidden. The body is plain text.
+
+**Industry headlines** refresh about hourly from the feeds listed in `src/lib/feeds.ts`. Only headline, source, date and link are shown.

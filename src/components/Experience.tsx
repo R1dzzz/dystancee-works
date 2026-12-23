@@ -7,6 +7,8 @@ import Direction from "./Direction";
 import Footer from "./Footer";
 import Hero from "./Hero";
 import Journey from "./Journey";
+import LatestNews from "./LatestNews";
+import type { Post } from "@/lib/posts";
 import Navbar from "./Navbar";
 import Principles from "./Principles";
 import Projects from "./Projects";
@@ -14,7 +16,7 @@ import SoundToggle from "./SoundToggle";
 import Team from "./Team";
 import WelcomeIntro from "./WelcomeIntro";
 
-export default function Experience() {
+export default function Experience({ posts }: { posts: Post[] }) {
   const [ready, setReady] = useState(false);
   const onReveal = useCallback(() => setReady(true), []);
   return (
@@ -31,6 +33,7 @@ export default function Experience() {
         <Journey />
         <Team />
         <Projects />
+        <LatestNews posts={posts} />
         <ComingSoon />
         <Contact />
       </main>
