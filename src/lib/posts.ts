@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type Post = { slug: string; title: string; date: string; category: string; body: string[] };
+export type Post = { slug: string; title: string; date: string; category: string; body: string[]; image?: string; link?: string; linkLabel?: string };
 
 const DIR = path.join(process.cwd(), "content", "news");
 
@@ -26,6 +26,10 @@ export function getPosts(): Post[] {
         title: meta.title,
         date: meta.date,
         category: meta.category || "Announcement",
+        // Cover must be a file in /public, e.g. /news/cover.webp
+        image: meta.image?.startsWith("/") ? meta.image : undefined,
+        link: meta.link || undefined,
+        linkLabel: meta.linkLabel || undefined,
         body: m[2].split(/\n{2,}/).map((p) => p.trim()).filter(Boolean),
       }];
     })

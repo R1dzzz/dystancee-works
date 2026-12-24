@@ -44,6 +44,9 @@ title: Post title
 date: 2026-12-23
 category: Devlog
 draft: false
+image: /news/my-cover.webp   # optional, a file in public/news (1200×630)
+link: /tools                  # optional button-style link
+linkLabel: Open tools
 ---
 
 First paragraph.

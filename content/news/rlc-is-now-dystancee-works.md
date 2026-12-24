@@ -1,8 +1,8 @@
 ---
 title: Rogue Logic Creations is now DYSTANCEE WORKS
-date: 2026-12-23
+date: 2026-12-24
 category: Announcement
-draft: true
+image: /news/rename.webp
 ---
 
 Our studio began on October 19, 2021 as Rogue Logic Creations (RLC). Today we continue that journey as DYSTANCEE WORKS.
